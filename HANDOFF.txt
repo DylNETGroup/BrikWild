@@ -1,4 +1,8 @@
-Merge docs into the repository root, replacing the six existing HTML files and adding devlog.html and adding docs/best. Keep CNAME and brikwild-legal. After deployment, check the gallery and hard refresh. Old site-assets files are no longer used by these six pages. Uploading does not delete them. Check other pages for references before removing them. CSS and scripts are embedded. The original logo and BW landscape favicon are in docs/best. The previous pyramid.png is unused. Add future entries at the top of the journal in devlog.html. The release window remains provisional on Platforms and About.
+16 December 2026 • Complete update
+Review the three website-only drafts in docs/brikwild-legal before publishing. The original legal documents were not in the source ZIP. Check the operator name and contact details, hosting and any other data practices. Add a verified contact channel and any applicable disclosures. Do not use as a game or Discord policy. Back up existing policies before merging.
+Merge the supplied docs directory into the repository root on main. Keep CNAME and unrelated files. The three legal files must be directly inside docs/brikwild-legal. After Pages deploys, check /brikwild-legal/, /brikwild-legal/privacy.html and /brikwild-legal/terms.html on brikwild.com. Hard refresh and check footer links.
+The Devlog date marks this website edit, not the game release. Update the homepage teaser and Devlog together. The slideshow respects reduced motion.
+CSS and scripts are embedded. The original logo and BW landscape favicon are in docs/best. The previous pyramid.png is unused. Add future entries at the top of the journal in devlog.html. The release window remains provisional on Platforms and About.
 
 0.webp and t0.webp — Best/Goblin Encampment.png
 1.webp and t1.webp — Best/Beautiful Ocean 2.png
