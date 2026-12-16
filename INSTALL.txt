@@ -1,0 +1,1 @@
+Merge docs into the existing repository root, replacing all six HTML pages. Keep the existing legal folder, CNAME and unrelated files. Styles and scripts are now inside each HTML file. Edit them there for future changes. After Pages finishes deploying, hard refresh with Ctrl+Shift+R.
