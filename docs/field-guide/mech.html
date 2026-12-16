@@ -131,6 +131,31 @@ function cube(x,y,w,h,c,d=12){
 }
 const rect=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`
 function group(x,y,art,fx=''){return `<g transform="translate(${x} ${y})"><g class="${fx}">${art}</g></g>`}
+// A fixed local face for each leaf. Project the hinge angle onto the bench.
+function iron(kind,progress){
+ const door=kind==='door',angle=progress*Math.PI/2,c=Math.cos(angle),s=Math.sin(angle)
+ const w=door?44:54,h=door?87:52,x=door?-23:-30,y=door?0:-4
+ const a=door?c+.67*s:1,b=door?-.56*s:0,u=door?0:-.57*c,v=door?1:s+.54*c
+ const dx=door?6*(.67*c-s):3.5*s,dy=door?-3.36*c:6*(c-.54*s)
+ const polygon=(pts,fill)=>'<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="'+fill+'" stroke="#26383e" stroke-width=".8"/>'
+ const corner=(i,j)=>[x+a*i+u*j,y+b*i+v*j]
+ const edge=(p,q,color)=>polygon([p,q,[q[0]+dx,q[1]+dy],[p[0]+dx,p[1]+dy]],color)
+ const left=corner(0,0),right=corner(w,0),top=corner(0,-h),end=corner(w,-h)
+ let art=door?'':polygon([[-30,0],[24,0],[54,-28],[0,-28]],'#06100f')
+ art+=dx*v-dy*u>0?edge(right,end,'#657f8b'):edge(left,top,'#819ba7')
+ art+=dy*a-dx*b<0?edge(top,end,'#eefaff'):edge(left,right,'#728d98')
+ let face=rect(0,-h,w,h,'#b6cdd6')+rect(1,-h+1,w-2,2,'#f3fbff')
+ if(door){
+  face+=rect(5,-79,34,32,'#79949f')
+  for(let i=0;i<4;i++)face+=rect(6+i%2*18,-78+Math.floor(i/2)*17,14,13,'#233e48')
+  face+=rect(5,-33,34,27,'#95b1bf')+rect(7,-31,30,23,'#a9c0cb')+rect(30,-43,10,6,'#694527')+rect(31,-43,8,2,'#f5b867')
+  for(const j of [-74,-19])face+=rect(-2,j,5,11,'#526974')
+ }else{
+  for(const i of [7,30])face+=rect(i,-45,17,37,'#27434a')+rect(i,-45,17,3,'#15292e')
+  for(const i of [6,39])face+=rect(i,-4,10,5,'#526974')
+ }
+ return art+'<g transform="matrix('+[a,b,u,v,x,y].join(' ')+')">'+face+'</g>'
+}
 function device(k,x,on,s){
  const tone=on?'gold':'dark', color=on?'#ffe383':'#496062'
  const base=cube(-30,0,54,10,'stone')
@@ -145,10 +170,7 @@ function device(k,x,on,s){
  if(on)a+='<text x="3" y="-75" fill="#fce38c" font-size="31">♫</text>';break
  case 'lamp':a=cube(-26,0,47,49,on?'gold':'stone')+rect(-22,-45,39,41,'#563e2d')
  for(let i=0;i<4;i++)a+=rect(-19+i%2*18,-42+Math.floor(i/2)*19,15,16,on?'#fff9b6':'#736451');break
- case 'door':a=cube(-23,0,on?9:43,87,'white',on?33:7)
- if(!on)a+=rect(-17,-78,31,30,'#31464e')+rect(-4,-78,5,30,'#b5c9cb')+rect(-17,-65,31,5,'#b5c9cb')+rect(7,-39,9,6,'#745436');break
- case 'hatch':a=cube(-30,0,56,on?53:6,'white',on?6:32)
- if(on)a+=rect(-22,-46,40,37,'#213839')+rect(-5,-46,6,37,'#9db8c1');break
+ case 'door':case 'hatch':a=iron(k,on?1:0);break
  case 'relay':case 'comparator':case 'inverter':
  a+=cube(-22,-11,10,25,'copper',6)+cube(9,-11,10,25,'copper',6)+cube(-25,-32,16,10,tone,6)+cube(6,-32,16,10,tone,6)
  if(k==='relay')a+=cube(-11,-16-(s.delay||2)*2,19,6,'wood',5)
@@ -275,16 +297,32 @@ function mount(row,k,i){
  const instrument=row.querySelector('.instrument')
  if(instrument)find('.knobs').append(instrument)
  const timers=new Map()
- let s,active=false,prev
+ let s,active=false,prev,hingeFrame=0,position=0
  function stop(name){clearTimeout(timers.get(name));timers.delete(name)}
  function later(name,ticks,fn){
   stop(name)
   timers.set(name,setTimeout(()=>{timers.delete(name);if(active&&row.open)fn()},ticks*50))
  }
- function freeze(){if(instrument)row.dispatchEvent(new Event('quiet'));active=false;for(const name of timers.keys())stop(name)}
+ function freeze(){if(hingeFrame)cancelAnimationFrame(hingeFrame);hingeFrame=0;if(instrument)row.dispatchEvent(new Event('quiet'));active=false;for(const name of timers.keys())stop(name)}
  function draw(){
   const stage=find('.stage')
   stage.innerHTML=scene(s)
+  if(has(k,'door hatch plate entrance')){
+   const kind=k==='hatch'?'hatch':'door',goal=s.out?1:0
+   const leaf=stage.querySelector('.part-'+kind)
+   if(hingeFrame)cancelAnimationFrame(hingeFrame)
+   hingeFrame=0
+   if(leaf&&prev&&position!==goal&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const from=position,start=performance.now(),duration=280*Math.abs(goal-from)
+    function swing(now){
+     const t=Math.max(0,Math.min(1,(now-start)/duration))
+     position=from+(goal-from)*t*t*(3-2*t)
+     leaf.innerHTML=iron(kind,position)
+     hingeFrame=t<1?requestAnimationFrame(swing):0
+    }
+    swing(start)
+   }else position=goal
+  }
   if(prev&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    const dx=s.moved===prev.moved?0:s.moved?-64:64
    const head=s.ext===prev.ext?0:s.ext?-64:64
@@ -297,10 +335,6 @@ function mount(row,k,i){
      g.style.transformBox='fill-box';g.style.transformOrigin='left bottom'
      g.animate([{transform:from},{transform:to}],{duration,easing:'ease-out'})
     })
-   }
-   if(s.out!==prev.out){
-    motion('.part-door',s.out?'scaleX(1.4)':'scaleX(.55)','scaleX(1)')
-    motion('.part-hatch',s.out?'scaleY(.45)':'scaleY(1.5)','scaleY(1)')
    }
    if(!!s.p!==!!prev.p){
     motion('.part-handle',s.p?'rotate(-20deg)':'rotate(20deg)','rotate(0deg)')
