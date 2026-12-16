@@ -1,3 +1,4 @@
+Discord invite added to all ten footers and the homepage Coming soon section. Update all eleven links together if the invite changes.
 16 December 2026 • Complete update
 Review the three website-only drafts in docs/brikwild-legal before publishing. The original legal documents were not in the source ZIP. Check the operator name and contact details, hosting and any other data practices. Add a verified contact channel and any applicable disclosures. Do not use as a game or Discord policy. Back up existing policies before merging.
 Merge the supplied docs directory into the repository root on main. Keep CNAME and unrelated files. The three legal files must be directly inside docs/brikwild-legal. After Pages deploys, check /brikwild-legal/, /brikwild-legal/privacy.html and /brikwild-legal/terms.html on brikwild.com. Hard refresh and check footer links.
