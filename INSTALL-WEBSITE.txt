@@ -1,0 +1,13 @@
+BRIKWILD WEBSITE UPDATE — GitHub Pages
+
+1. Extract this ZIP. Upload the contents as shown, keeping the docs/ folder.
+2. In DylNETGroup/BrikWild, use Add file > Upload files. Drag the extracted docs folder into the repository ROOT. Commit to main.
+3. Keep Pages set to Deploy from a branch / main / docs. No settings changes needed.
+4. Check Actions for a successful pages build and deployment.
+5. Open https://dylnetgroup.github.io/BrikWild/
+
+IMPORTANT: This update is additive. It intentionally contains no docs/brikwild-legal/ files. Keep the existing legal directory and do not delete or replace the existing docs folder as a whole. The policy URLs remain unchanged. Complete any placeholders in your existing policies before submitting them to Discord.
+
+The game description supplied by the developer provides Rev8.12c source metrics and provisional Windows, Linux and Android requirements. It is not represented as a newly verified Rev8.16a feature list. The game art in site-assets is promotional imagery, not gameplay. The gallery uses the supplied itch.io screenshot URLs; these require the external host to be reachable. Game binaries are not included, and no direct download URL has been supplied or verified. Add the official store/download link to docs/requirements.html when available; replace the text in the Get BrikWild section with a normal HTML link, e.g. <a class="button primary" href="YOUR_OFFICIAL_URL">Download BrikWild</a>.
+
+No frameworks, build tools, tracking or accounts are required by the new website files. GitHub Pages and the remote screenshot host may have their own data practices.
