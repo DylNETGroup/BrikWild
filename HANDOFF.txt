@@ -1,0 +1,22 @@
+Merge docs into the repository root, replacing the six existing HTML files and adding devlog.html and adding docs/best. Keep CNAME and brikwild-legal. After deployment, check the gallery and hard refresh. Old site-assets files are no longer used by these six pages. Uploading does not delete them. Check other pages for references before removing them. CSS and scripts are embedded. The original logo and BW landscape favicon are in docs/best. The previous pyramid.png is unused. Add future entries at the top of the journal in devlog.html. The release window remains provisional on Platforms and About.
+
+0.webp and t0.webp — Best/Goblin Encampment.png
+1.webp and t1.webp — Best/Beautiful Ocean 2.png
+2.webp and t2.webp — Best/Witch in her hut.png
+3.webp and t3.webp — Best/Mechanisms.png
+4.webp and t4.webp — Best/Mauraders riding War Elephants.png
+5.webp and t5.webp — Best/Maurader Fort.png
+6.webp and t6.webp — Best/Giant's Camp.png
+7.webp and t7.webp — Best/Under the sea.png
+8.webp and t8.webp — Best/Ancient Ruin.png
+9.webp and t9.webp — Best/Beautiful Ocean.png
+10.webp and t10.webp — Best/In the distance, a great pyramid.png
+11.webp and t11.webp — Best/Villager at work.png
+12.webp and t12.webp — Best/Farmer tending to his livestock.png
+13.webp and t13.webp — Best/Ocean.png
+14.webp and t14.webp — Best/Large Civilization.png
+15.webp and t15.webp — Best/Two Pyramids.png
+16.webp and t16.webp — Best/Saddled Mount.png
+17.webp and t17.webp — Best/Maurader Elephant.png
+18.webp and t18.webp — Best/Abandoned Mine.png
+19.webp and t19.webp — BrikWild_2026-12-16_09-13-07-479_minimal_583f9da6ca56.webp (Marauder chase)
