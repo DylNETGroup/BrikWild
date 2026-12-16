@@ -1,0 +1,15 @@
+BRIKWILD — GITHUB PAGES LEGAL PACK
+
+BEFORE PUBLISHING
+1. Open docs/brikwild-legal/terms.html and privacy.html in a text editor. Replace every [DEVELOPER OR LEGAL ENTITY NAME], [PUBLIC SUPPORT / PRIVACY EMAIL], and [PUBLICATION DATE]. Use a monitored contact address. Do not publish placeholders.
+2. Review the drafts against your actual practices. The technical statements are based on helper v1.1.0; not a review of the entire game or your organisation. Confirm controller identity, legal basis (including correspondence and any legitimate-interest assessment), retention, recipients, any overseas transfers/safeguards, and applicable age/consumer obligations. Add details if applicable. Review any other data collection or services and update the scope if needed. Consider legal review before submission.
+3. Provide an accessible policy link in your application as well as the Developer Portal; this pack does not modify Unity.
+
+PUBLISH
+- In your existing repository, upload the docs/brikwild-legal folder preserving its structure. Do not overwrite unrelated files. You can drag the folder into GitHub Add file > Upload files or copy it into your local Git checkout and commit/push.
+- If you already publish GitHub Pages from /docs, no source change is needed. If you publish from /(root), instead place the brikwild-legal folder directly under the repository root. If using a custom build, incorporate the folder into your published output without changing the existing source.
+- For a new Pages site on an eligible repo: Settings > Pages > Build and deployment > Deploy from a branch > main (or your actual branch) > /docs > Save. Do not switch the source of an existing website without checking its configuration.
+- Open the published site URL shown by GitHub. For a normal project site, append /brikwild-legal/terms.html and /brikwild-legal/privacy.html to the base URL. Check both pages in a signed-out/private browser, including links and mobile layout.
+- Paste those two public URLs into Discord Developer Portal > General Information, save, and recheck verification qualifications. Complete team-owner identity verification separately. Approval is not guaranteed.
+
+No GitHub credentials or Discord secrets are needed by these files. No scripts or server dependencies.
