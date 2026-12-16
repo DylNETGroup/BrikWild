@@ -1,3 +1,4 @@
+Homepage uses the Discord public JSON widget for server 1582694472968445954. Keep the server widget enabled. No token required. Check Show live activity, Hide activity and the direct invite on your published domain. Only docs/index.html and docs/brikwild-legal/privacy.html changed since the iframe edition.
 Discord invite added to all ten footers and the homepage Coming soon section. Update all eleven links together if the invite changes.
 16 December 2026 • Complete update
 Review the three website-only drafts in docs/brikwild-legal before publishing. The original legal documents were not in the source ZIP. Check the operator name and contact details, hosting and any other data practices. Add a verified contact channel and any applicable disclosures. Do not use as a game or Discord policy. Back up existing policies before merging.
