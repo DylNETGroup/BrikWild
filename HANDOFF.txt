@@ -1,32 +1,20 @@
-Mech Lab | Rev8.16b
-Only docs/field-guide/index.html and docs/field-guide/mech.html changed from BrikWild-PitchBox.zip. Merge these two files into the existing field-guide directory, or use the full docs folder on a fresh site. Preserve CNAME and any policy edits.
-The demos are fixed teaching circuits, not a full voxel solver. They illustrate the guide rules using browser timing at 50 ms per tick. World collisions, arbitrary block networks, audio mixing and exact Unity scheduling are outside the models. Load Pad uses a representative group. The time sliders use full or zero sky exposure. The mechanics are embedded at the end of mech.html. Keep the ordered IDs and tips aligned with the 27 details elements.
-Rev8.16b update. Homepage, Devlog and both field-guide pages changed. The Web Audio demo uses the Rev8.16b tone formula at reduced volume. No sound on page load. Motion respects reduced-motion preferences.
-Field Guide update • Merge docs/ into the repository root including docs/field-guide/. Keep CNAME and unrelated files. All 12 HTML pages contain the shared navigation. Preserve any live policy edits when merging. No deletion required. The handbook is docs/field-guide/index.html and the full Mech chapter is docs/field-guide/mech.html. Gameplay keeps the old #engineering anchor. Update the availability message when the full guide launches.
-Discord invite added to all ten footers and the homepage Coming soon section. Update all eleven links together if the invite changes.
-16 December 2026 • Complete update
-Review the three website-only drafts in docs/brikwild-legal before publishing. The original legal documents were not in the source ZIP. Check the operator name and contact details, hosting and any other data practices. Add a verified contact channel and any applicable disclosures. Do not use as a game or Discord policy. Back up existing policies before merging.
-Merge the supplied docs directory into the repository root on main. Keep CNAME and unrelated files. The three legal files must be directly inside docs/brikwild-legal. After Pages deploys, check /brikwild-legal/, /brikwild-legal/privacy.html and /brikwild-legal/terms.html on brikwild.com. Hard refresh and check footer links.
-The Devlog date marks this website edit, not the game release. Update the homepage teaser and Devlog together. The slideshow respects reduced motion.
-CSS and scripts are embedded. The original logo and BW landscape favicon are in docs/best. The previous pyramid.png is unused. Add future entries at the top of the journal in devlog.html. The release window remains provisional on Platforms and About.
+BrikWild website • Rev8.21h • 17 December 2026
 
-0.webp and t0.webp — Best/Goblin Encampment.png
-1.webp and t1.webp — Best/Beautiful Ocean 2.png
-2.webp and t2.webp — Best/Witch in her hut.png
-3.webp and t3.webp — Best/Mechanisms.png
-4.webp and t4.webp — Best/Mauraders riding War Elephants.png
-5.webp and t5.webp — Best/Maurader Fort.png
-6.webp and t6.webp — Best/Giant's Camp.png
-7.webp and t7.webp — Best/Under the sea.png
-8.webp and t8.webp — Best/Ancient Ruin.png
-9.webp and t9.webp — Best/Beautiful Ocean.png
-10.webp and t10.webp — Best/In the distance, a great pyramid.png
-11.webp and t11.webp — Best/Villager at work.png
-12.webp and t12.webp — Best/Farmer tending to his livestock.png
-13.webp and t13.webp — Best/Ocean.png
-14.webp and t14.webp — Best/Large Civilization.png
-15.webp and t15.webp — Best/Two Pyramids.png
-16.webp and t16.webp — Best/Saddled Mount.png
-17.webp and t17.webp — Best/Maurader Elephant.png
-18.webp and t18.webp — Best/Abandoned Mine.png
-19.webp and t19.webp — BrikWild_2026-12-16_09-13-07-479_minimal_583f9da6ca56.webp (Marauder chase)
+Use the Update archive if you already installed the Signal Demo and preceding site releases. The Complete archive is a standalone snapshot of the website in this conversation. Choose one. Extract it, then merge its docs directory into the repository root of DylNETGroup/BrikWild on main. Preserve CNAME, all unrelated files and any edits made on GitHub. The Update omits the legal folder. The Complete archive contains the earlier draft website policies, so preserve any approved replacements.
+
+Changed paths
+docs/settlements.html
+docs/devlog.html
+docs/index.html
+docs/features.html
+docs/world.html
+docs/best/boat.png
+docs/best/balloon.png
+docs/field-guide/mech.html
+docs/field-guide/index.html
+
+The homepage links to settlements.html. No top navigation change is needed. Test the settlement planner at levels 1 and 10, check the Smith and Farmer requirements, then open features.html#travel and field-guide/mech.html#music. After the Pages deployment completes, verify these paths at brikwild.com. Revert the upload commit to roll back.
+
+The settlement planner reads static values from the supplied alpha, not player saves. Sources include VoxelVillageLife.Claims.cs, VoxelGameMenu.Settlements.cs, VoxelGameMenu.ClaimSelection.cs and VoxelVillageLife.Stock.cs. The latest 8.21h release notes and runtime menu take precedence over the earlier livestock notes on release behaviour. Vehicle PNGs are orthographic model views reconstructed from VoxelVehicle.cs. Recipes and controls follow VoxelContent.Recipes.cs and VoxelGameMenu.Vehicles.cs. The Awards count comes from VoxelFieldGuide.Milestones.cs. The three music examples use the pitches and relay spacing from VoxelGameMenu.GuidePages.cs with browser-synthesised tones. Existing world figures remain labelled by revision.
+
+No Unity binaries or source are included. All scripts and styles are inline. Checks covered internal links, scripts, simulated control changes and timing. Browser rendering, live audio, Discord and Unity gameplay need visual or in-game confirmation.
