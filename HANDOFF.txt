@@ -4,12 +4,15 @@ https://brikwild.com/
 Repository layout
 Keep HANDOFF.txt at the repository root beside docs/. GitHub Pages serves
 the static site from main /docs. No build step is needed. The complete
-backup contains this handoff and 71 files inside docs/, including 13 HTML
+backup contains this handoff and 76 files inside docs/, including 15 HTML
 pages. The game package and Unity editor tools are separate.
 
 Uploading to GitHub
-If the complete Rev8.28b docs folder is already live, upload only HANDOFF.txt
-at the root. Otherwise extract the complete ZIP and merge HANDOFF.txt and
+Media (media.html) links to gallery.html and music.html. The Media card uses music/album.webp. The player uses SVG controls. Only Track 01 (Title) is included.
+The player uses music/title.mp3 and its extracted cover music/title.jpg.
+Keep unreleased tracks outside docs/. No build or Actions required.
+Extract the update ZIP and merge its docs/ and HANDOFF.txt at the root.
+For a full restore, extract the complete ZIP and merge HANDOFF.txt and
 docs/ into the repository root. Avoid creating docs/docs/. Review the diff
 before committing, especially any independent edits and approved policies
 under docs/brikwild-legal/. The included legal pages are drafts.
