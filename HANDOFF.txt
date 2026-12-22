@@ -1,12 +1,14 @@
-BrikWild website | Rev8.33d | 22 December 2026
+BrikWild website | Rev8.35 | 22 December 2026
 https://brikwild.com/
 
 All 143 creature portraits rendered from Rev8.33d. Other content based on Rev8.30e. Keep the guide HTML and portraits.png together.
 
+Contracts guide at settlements.html#contracts. Gallery slot 29 is the noticeboard under Settlements. This update assumes the Rev8.33d site.
+
 Repository layout
 Keep HANDOFF.txt at the repository root beside docs/. GitHub Pages serves
 the static site from main /docs. No build step is needed. The complete
-backup contains this handoff and 84 files inside docs/, including 15 HTML
+backup contains this handoff and 86 files inside docs/, including 15 HTML
 pages. The game package and Unity editor tools are separate.
 
 Uploading to GitHub
@@ -52,7 +54,7 @@ What changed since Rev8.22u
   warnings, profession-specific inventory and a rotatable two-tile bed.
   The practice grid simplifies in-game pathfinding. Auto-assign loads a
   furnished example. Farmers still need a field or pen assigned manually.
-- docs/gallery.html contains 29 screenshots. In docs/best/, slot 14 is
+- docs/gallery.html contains 30 screenshots. In docs/best/, slot 14 is
   Large Civilization, 17 is Jungle Temple and 18 retains the original mine.
   Slots 4, 5 and 19 show the updated war elephant, fort and chase.
   Slot 24 is the large Marauder watchtower under Landmarks. Slots 20-23 cover the lighthouse
@@ -73,3 +75,7 @@ Checks after deployment
 Local checks covered archive integrity, gallery image pairs, script syntax
 and simulated guide and room interactions. Verify live browser layout,
 touch input, animation and audio after deployment.
+
+World settlement section uses city photo 21. Gallery slot 5 remains the Marauder fort. This patch applies over the Contracts release.
+
+Rev8.35 uses Settler and #entry-settler. Previous bookmarks redirect. Patch baseline is the 34d Settlements release.
