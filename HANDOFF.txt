@@ -1,10 +1,10 @@
-BrikWild website | Rev8.28b | 21 December 2026
+BrikWild website | Rev8.30e | 22 December 2026
 https://brikwild.com/
 
 Repository layout
 Keep HANDOFF.txt at the repository root beside docs/. GitHub Pages serves
 the static site from main /docs. No build step is needed. The complete
-backup contains this handoff and 76 files inside docs/, including 15 HTML
+backup contains this handoff and 84 files inside docs/, including 15 HTML
 pages. The game package and Unity editor tools are separate.
 
 Uploading to GitHub
@@ -22,21 +22,23 @@ The complete snapshot includes the earlier patches. Uploading replaces
 matching paths and adds new files. It does not delete unrelated files.
 No image deletions were needed in the supplied repository snapshot.
 
-Rev8.28b creature guide
-The 140 creature and NPC records include 113 tameable species, nine of
+Rev8.30e creature guide
+The 143 creature and NPC records include 113 tameable species, nine of
 which are rideable. Filter Creatures by habitat, Tameable or Rideable.
 The detail panel shows breeding food when available, health and damage.
 Goblin stats are ranges. The Dragon and Dragon Lair use the new Dragon
 portrait in slot 599 of portraits.png. Preserve that slot when regenerating
-artwork. The two new awards are Under the Wings and Dragon Slayer.
-The complete ZIP includes all site files. The Fort Gallery Update ZIP assumes Rev8.28b is already installed.
-It includes the gallery, home and Field Guide pages, four image pairs and this handoff.
+artwork. Slots 600–602 hold the three temple creatures.
+The landmark sheet is now 8 by 2. Upload both sheets with the guide.
+Gallery slots 25–28 show the temple entrance and interior, Wizard’s Tower
+and Dragon Lair. The temple appears in Landmarks and Underwater.
+The update ZIP assumes the previous full Media site is installed.
 
 What changed since Rev8.22u
 - docs/world.html, features.html, index.html and devlog.html cover the
   settlement architecture, Lighthouse, Jungle Temple and revised counts.
-- docs/field-guide/index.html contains 759 searchable entries across
-  324 blocks, 38 tools, 94 items, 140 creatures, 148 awards and 15 landmarks.
+- docs/field-guide/index.html contains 768 searchable entries across
+  324 blocks, 38 tools, 94 items, 143 creatures, 152 awards and 17 landmarks.
   Landfall and Beneath the Canopy are Silver awards. Landmark Hunter still
   requires the original 12 landmark types. Keep landmarks.png and
   portraits.png alongside this page. The 14 landmark miniatures are custom
@@ -48,7 +50,7 @@ What changed since Rev8.22u
   warnings, profession-specific inventory and a rotatable two-tile bed.
   The practice grid simplifies in-game pathfinding. Auto-assign loads a
   furnished example. Farmers still need a field or pen assigned manually.
-- docs/gallery.html contains 25 screenshots. In docs/best/, slot 14 is
+- docs/gallery.html contains 29 screenshots. In docs/best/, slot 14 is
   Large Civilization, 17 is Jungle Temple and 18 retains the original mine.
   Slots 4, 5 and 19 show the updated war elephant, fort and chase.
   Slot 24 is the large Marauder watchtower under Landmarks. Slots 20-23 cover the lighthouse
