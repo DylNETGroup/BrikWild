@@ -1,5 +1,7 @@
-BrikWild website | Rev8.30e | 22 December 2026
+BrikWild website | Rev8.33d | 22 December 2026
 https://brikwild.com/
+
+All 143 creature portraits rendered from Rev8.33d. Other content based on Rev8.30e. Keep the guide HTML and portraits.png together.
 
 Repository layout
 Keep HANDOFF.txt at the repository root beside docs/. GitHub Pages serves
