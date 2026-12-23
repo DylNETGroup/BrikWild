@@ -1,14 +1,16 @@
-BrikWild website | Rev8.35 | 22 December 2026
+BrikWild website | Rev8.42a | 23 December 2026
 https://brikwild.com/
 
-All 143 creature portraits rendered from Rev8.33d. Other content based on Rev8.30e. Keep the guide HTML and portraits.png together.
-
-Contracts guide at settlements.html#contracts. Gallery slot 29 is the noticeboard under Settlements. This update assumes the Rev8.33d site.
+The update applies to the Rev8.35 full site. Upload the changed HTML, portraits.png and best/rune-altar.webp together. The complete version includes the domain file.
+The Field Guide uses a 25 × 25 sheet of 72 px tiles. Preserve slots 603 (altar), 604–618 (tomes in VoxelRunes order), 619–620 (vial and scale), 621 (painting). The 143 wildlife models are unchanged from Rev8.35.
+Gameplay has the rune picker at features.html#runes. Test features.html?rune=TomeEmberward#runes and its link back to the tome. Refresh the guide and picker together if the catalogue changes. Painting uses one item for 50 motifs.
+Settlement planner data follows BWClaim.Steps and StockLimit. Check level 10 for 10,000 XP and 46 units per product per chest. The Contracts guide is at settlements.html#contracts.
+Display options are covered on Platforms. No Unity source files belong in docs/.
 
 Repository layout
 Keep HANDOFF.txt at the repository root beside docs/. GitHub Pages serves
 the static site from main /docs. No build step is needed. The complete
-backup contains this handoff and 86 files inside docs/, including 15 HTML
+backup contains this handoff and 87 files inside docs/, including 15 HTML
 pages. The game package and Unity editor tools are separate.
 
 Uploading to GitHub
@@ -36,13 +38,13 @@ artwork. Slots 600–602 hold the three temple creatures.
 The landmark sheet is now 8 by 2. Upload both sheets with the guide.
 Gallery slots 25–28 show the temple entrance and interior, Wizard’s Tower
 and Dragon Lair. The temple appears in Landmarks and Underwater.
-The update ZIP assumes the previous full Media site is installed.
+
 
 What changed since Rev8.22u
 - docs/world.html, features.html, index.html and devlog.html cover the
   settlement architecture, Lighthouse, Jungle Temple and revised counts.
-- docs/field-guide/index.html contains 768 searchable entries across
-  324 blocks, 38 tools, 94 items, 143 creatures, 152 awards and 17 landmarks.
+- docs/field-guide/index.html contains 787 searchable entries across
+  325 blocks, 38 tools, 112 items, 143 creatures, 152 awards and 17 landmarks.
   Landfall and Beneath the Canopy are Silver awards. Landmark Hunter still
   requires the original 12 landmark types. Keep landmarks.png and
   portraits.png alongside this page. The 14 landmark miniatures are custom
@@ -76,6 +78,6 @@ Local checks covered archive integrity, gallery image pairs, script syntax
 and simulated guide and room interactions. Verify live browser layout,
 touch input, animation and audio after deployment.
 
-World settlement section uses city photo 21. Gallery slot 5 remains the Marauder fort. This patch applies over the Contracts release.
+World settlement section uses city photo 21. Gallery slot 5 remains the Marauder fort.
 
-Rev8.35 uses Settler and #entry-settler. Previous bookmarks redirect. Patch baseline is the 34d Settlements release.
+Rev8.35 uses Settler and #entry-settler. Previous bookmarks redirect.
