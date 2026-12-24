@@ -1,7 +1,8 @@
 /* Navigation has one more destination. Keep the desktop bar compact and use
    the existing menu toggle before links can collide at tablet widths. */
 header:has(.bw-skin-link) nav{gap:clamp(10px,1.15vw,20px);white-space:nowrap;min-width:0}
-header:has(.bw-skin-link) .bw-skin-link{color:var(--lime)}
+header:has(.bw-skin-link) .bw-skin-link:not([aria-current]):not(:hover){color:inherit}
+header:has(.bw-skin-link) .bw-skin-link[aria-current],header:has(.bw-skin-link) .bw-skin-link:hover{color:var(--lime)}
 header:has(.bw-skin-link) .bw-skin-link:hover{text-decoration:underline;text-underline-offset:5px}
 @media(max-width:1260px){
  header:has(.bw-skin-link){gap:14px}

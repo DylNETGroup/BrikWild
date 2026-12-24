@@ -1,3 +1,65 @@
+BrikWild website | Rev8.49a UI polish | 24 December 2026
+https://brikwild.com/
+
+CURRENT FOLLOW-UP — Skin Creator readability
+Editor field labels, select controls, tools, status messages, preview captions
+and texture map labels are larger and higher contrast, preserving the existing
+desktop and mobile editing layout. The Skin Creator navigation link now uses
+the same neutral colour as other links until selected or hovered. No editor
+logic or game skin format changed.
+
+PREVIOUS FOLLOW-UP — aligned Field Guide navigation
+All fourteen discovery tiles (All + 13 categories) now use the game-inspired
+icon-over-label layout with equal widths and heights, arranged in two rows of
+seven. On smaller screens the two-row grid scrolls horizontally; the selected
+category stays visible. The four large section cards are unchanged. The skin
+creator describes only the native BrikWild atlas.
+The UI-only patch applies over the previous Website Rev8.49a ZIP.
+
+PREVIOUS UPDATE — Field Guide & Skin Creator
+The new complete snapshot includes the existing GitHub Pages site, the updated
+Field Guide and the dedicated Skin Creator. The patch can be merged over the
+provided Rev8.42a source. No build step, backend, CDN or Unity source is needed.
+
+- Field Guide: 869 entries, comprising 555 discoveries (328 blocks, 38 tools,
+  189 items), 143 creatures, 153 awards and 18 landmarks. Discoveries are
+  grouped using the game catalogue, with separate creatures, awards and
+  landmarks. New content includes 77 Collectables, the three interactive
+  equipment displays, Mountain Monasteries and The Grand Collection.
+- The guide sprites were extended from the existing atlas while retaining its
+  original slot identities. Upload the revised index.html, portraits.png
+  and landmarks.png together; the Mech guide remains available.
+- Skin Creator: docs/skin-creator/index.html. Local editor JS/CSS, six exact
+  original 128 × 128 PNG templates, pixel brush, fill, eyedropper, raised layer
+  eraser, undo/redo, import and PNG export, rotatable live character preview.
+  The atlas matches Rev8.49a: opaque base at x=0, transparent relief at x=64,
+  six 10-pixel tiles per body-part row, no uploaded user art or server processing.
+  Individual templates, downloadable ZIP and UV guide are included.
+- Shared navigation now includes Skin Creator across the site. The home,
+  Gameplay, World, Settlements and Devlog pages introduce the new character,
+  collectable, monastery, equipment and reputation features. Source-based
+  character artwork is a model projection, not a live gameplay screenshot.
+- Existing gallery, title track, legal draft text, Discord link and CNAME
+  were retained. The site still says Coming soon; no release or publish action
+  was performed. Compare independent local edits before merging.
+
+DEPLOYMENT
+Extract the patch and merge docs/ and HANDOFF.txt into the root of the existing
+GitHub Pages repository. The full ZIP is a complete restore snapshot. Do not
+create docs/docs/. Keep the existing docs/CNAME set to brikwild.com.
+Commit/publish through the existing repository when you are ready.
+
+CHECK IN BROWSER
+Open Home → Skin Creator. Paint a face, switch Base/Raised, fill or pick a
+colour, undo/redo, rotate, download BrikWild_Skin.png; import it again in the
+creator and in BrikWild Settings → Appearance → Custom skin → Import PNG.
+On the Field Guide, browse Discoveries → Collectables, search for Dragon Head
+Trophy, open the Monastery and Grand Collection, and test older direct links.
+Check phone navigation and viewport widths. Test Unity import on target devices
+after downloading a custom PNG.
+
+--- PREVIOUS WEBSITE HANDOFF (historical Rev8.42a details below) ---
+
 BrikWild website | Rev8.42a | 23 December 2026
 https://brikwild.com/
 
