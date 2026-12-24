@@ -1,7 +1,17 @@
-BrikWild website | Rev8.49a UI polish | 24 December 2026
+BrikWild website | Rev8.50b Player file paths | 24 December 2026
 https://brikwild.com/
 
-CURRENT FOLLOW-UP — Skin Creator readability
+CURRENT FOLLOW-UP — Player-created image folders
+The Skin Creator import/download instructions and Media screenshot card now
+match the game (Rev8.50b onward). Windows/Linux use Documents/BrikWild/Skins
+and Documents/BrikWild/Screenshots; mobile/app fallback uses the same two
+subfolders in app storage, with Android Gallery exports when supported. Older
+images remain where they were saved. Browser download behaviour is unchanged.
+This patch applies to the supplied BrikWild-main(6).zip; only two HTML pages
+and this handoff change. All images, downloadable PNGs, CSS, JS, CNAME,
+navigation, legal notices and other files are retained.
+
+PREVIOUS FOLLOW-UP — Skin Creator readability
 Editor field labels, select controls, tools, status messages, preview captions
 and texture map labels are larger and higher contrast, preserving the existing
 desktop and mobile editing layout. The Skin Creator navigation link now uses
@@ -52,7 +62,8 @@ Commit/publish through the existing repository when you are ready.
 CHECK IN BROWSER
 Open Home → Skin Creator. Paint a face, switch Base/Raised, fill or pick a
 colour, undo/redo, rotate, download BrikWild_Skin.png; import it again in the
-creator and in BrikWild Settings → Appearance → Custom skin → Import PNG.
+creator; move it to Documents/BrikWild/Skins (PC) or use an accessible full PNG
+path in BrikWild Settings → Appearance → Custom skin → Import PNG, then Apply & Save.
 On the Field Guide, browse Discoveries → Collectables, search for Dragon Head
 Trophy, open the Monastery and Grand Collection, and test older direct links.
 Check phone navigation and viewport widths. Test Unity import on target devices
