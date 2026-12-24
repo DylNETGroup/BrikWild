@@ -1,7 +1,22 @@
-BrikWild website | Rev8.50b Player file paths | 24 December 2026
+BrikWild website | Rev8.50c Catalogue Icon Sync | 24 December 2026
 https://brikwild.com/
 
-CURRENT FOLLOW-UP — Player-created image folders
+CURRENT FOLLOW-UP — Actual game catalogue artwork
+All 555 discovery icons have been exported by the native Rev8.50c
+RenderItemIconPixels path in Unity 6000.3.28f1 headless, with the latest
+canonical wood atlas. This replaces outdated stand-in artwork for bottles,
+potions, crafting/storage blocks, tools, furniture and the remaining entries.
+These are the same icons used in the in-game inventory and Field Guide,
+not separately drawn approximations or screenshots of placed objects.
+The existing 25-column, 29-row portrait grid and discovery indices are
+unchanged; the 170 non-discovery cells are pixel-identical to the old atlas.
+The Features page also uses the correct rune tome coordinates in the
+expanded spritesheet. The cache version is refreshed on both pages.
+Apply this patch to BrikWild-main(7).zip or its equivalent repository.
+No change to descriptions, recipes, entry counts, skin templates, game
+source, website music, other images or the site's publication status.
+
+PREVIOUS FOLLOW-UP — Player-created image folders
 The Skin Creator import/download instructions and Media screenshot card now
 match the game (Rev8.50b onward). Windows/Linux use Documents/BrikWild/Skins
 and Documents/BrikWild/Screenshots; mobile/app fallback uses the same two
