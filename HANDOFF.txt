@@ -1,3 +1,59 @@
+BrikWild website | Rev8.64a – Haunted Manors, Treetop Sanctuaries and survival | 27 December 2026
+https://brikwild.com/
+
+DROP-IN PATCH
+Apply this ZIP over the supplied BrikWild-main(10).zip repository snapshot
+(commit 663b2a358a8524b2060741f394df09bea2033231). Extract and merge docs/
+and HANDOFF.txt into the existing repository root. Replace matching paths.
+No files need deleting. All other files are unchanged, including CNAME,
+skin creator, music, gallery, legal pages and navigation. GitHub Pages
+continues to serve main/docs. No build or game package import is needed.
+Commit/publish your updated repository when ready; this patch does not
+publish the website or change its Coming soon status.
+
+CURRENT UPDATE – Rev8.64a catalogue and exploration
+- 931 Field Guide entries: 595 Discoveries, 148 Creatures, 164 Awards and
+  24 Landmarks. 103 genuine Collectables; 107 everyday Decor entries.
+- New landmarks: Haunted Manor and Treetop Sanctuary. Each has 100 native
+  base layouts; Sanctuary sizes have 4/8/12 Keepers including 2/4/6 traders.
+- Two native creatures: Restless Shade (32 HP / 7 damage), Manor Wraith
+  (68 HP / 14 damage). Canopy Keepers and Merchants remain Settler variants,
+  not additional species. Merchants are distinguished only at Sanctuaries.
+- Seven collectables, with source-matched rarities and optional per-chest
+  chances: Antique grandfather clock 13.3%, Spirit lantern 11.4%,
+  Mourning portrait 7.6%, Spectral music box 5.7%; Amber seed reliquary
+  15.2%, Botanical press 13.3%, Canopy terrarium 9.5%.
+- Three awards: Beyond the Iron Gate, Let the House Rest and Among the
+  Leaves. The Grand Collection now counts 103 legitimate Survival finds.
+- Website gameplay, world, homepage, settlements and devlog describe
+  manor keepsakes, furnished rooms and stacked bookcases, woodland
+  contracts/reputation, merchant appearance, recurring lava damage,
+  refreshed Burning, Forge Warden heat immunity, default HUD clock and
+  confirmed game-data reset (saves, trash, progression; not options/skins/
+  screenshots). Older devlog entries retain their historical counts.
+- Appended nine new portrait cells and two new landmark miniatures using
+  the existing sheets and cache version. 741 previous portrait cells and
+  21 previous landmark cells are pixel-identical. New collectible images
+  use the actual authored native cuboid definitions and finish colours;
+  spirit portraits project their native proportions, palettes and tails.
+  These new assets are source-based website illustrations, not a fresh
+  byte-exact Unity texture export. Landmark miniatures are illustrations,
+  not in-game screenshots. All prior native icons are preserved.
+
+VALIDATION
+Verified the current native game source and all 931 unique Field Guide
+records, creature IDs/stats, new award names and collectible categories,
+rarity/chest chances, existing sprite indices and all 547 local references.
+Executed the real Field Guide JavaScript in a DOM test covering tabs,
+search, grade filters, direct links, detail dialogs, stats, category
+counts and the new Grand Collection target. Browser visual validation
+was unavailable; check desktop/phone display after deployment.
+The drop-in ZIP contains only eight changed public files and this handoff.
+Its overlay is byte-verified against the supplied source; 92 other
+repository files are unchanged. Full backup includes all 101 files.
+
+--- PREVIOUS WEBSITE HANDOFF (historical) ---
+
 BrikWild website | Rev8.61a – landmark and catalogue synchronization | 27 December 2026
 https://brikwild.com/
 
