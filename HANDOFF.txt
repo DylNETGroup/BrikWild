@@ -1,3 +1,50 @@
+BrikWild website | Rev8.61a – landmark and catalogue synchronization | 27 December 2026
+https://brikwild.com/
+
+DROP-IN PATCH
+Apply this ZIP over the exact supplied BrikWild-main(8).zip repository tree
+(commit snapshot f744f79cd657db92542665a6620b19e1b3eaa4c2). Extract and merge
+the docs/ folder and HANDOFF.txt into the repository root, replacing the
+matching eight public files and handoff. All other files remain untouched.
+No build step, game package import, release announcement, publishing action,
+new music, skin templates or gallery changes are included.
+
+CURRENT UPDATE – Rev8.61a catalogue
+- 917 Field Guide records: 588 Discoveries, 146 Creatures, 161 Awards,
+  and all 22 Landmarks. Added 33 discoveries including the Observer prism,
+  three creatures, eight awards, and four landmark types. Added 32 genuine
+  collectables and moved 13 everyday furnishings into Decor.
+- The 13 reclassified items use their exact native crafting-table recipes,
+  ordinary merchant acquisition without reputation requirements, and no
+  rarity/level labels. Decor now contains 107 entries and Collectables 96.
+  The Grand Collection requires those 96 genuine Survival finds; it excludes
+  ordinary furnishings. Previously earned achievements remain permanent.
+- Each of the 588 discovery icons matches the Rev8.61a native renderer on the
+  exact current wood atlas. All 555 existing discovery cells are identical;
+  appended item and creature portraits use native icons; Hollowed and Grave
+  Miner portraits are refreshed. The 25-column atlas extends to 30 rows,
+  with the original slot indices retained. Updated all Features rune coordinates
+  and added the native Observer prism requirement for Moonshot.
+- Four landmark miniatures are lightweight illustrations projected from
+  actual native sampled plans/ship geometry, not gameplay screenshots.
+  Added Oasis, Observatory, Pirate Hideout and Emberforge, their encounters,
+  puzzles, clearance, optional themed relic loot, Warden ignition and the
+  revised pyramid, ancient ruin and mine architecture to the relevant pages.
+- Theme, navigation, 14-tile category grid, site status, all existing gallery
+  and skin resources and CNAME remain unchanged. New direct #decor link.
+
+VALIDATION
+Live Unity 6000.3.28f1 headless export produced the native item/creature/award
+metadata and icons. All 588 website discovery names, native categories,
+record kinds and icon pixels match; 13 decor recipes and all 96 rarity labels
+verified. 552 local page and asset references resolved. Executed the website
+Field Guide and rune-selector JavaScript against a DOM test harness (all
+category, rarity, item, award, landmark and direct-link cases passed).
+A full visual desktop/mobile browser pass was not available in this
+environment; the original responsive layout/CSS was otherwise retained.
+The drop-in overlay is byte-verified against the uploaded ZIP.
+
+OLDER UPDATES (historical)
 BrikWild website | Rev8.50c Catalogue Icon Sync | 24 December 2026
 https://brikwild.com/
 
