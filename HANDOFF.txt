@@ -1,3 +1,13 @@
+BrikWild website | Rev8.64a | SEO update | 28 December 2026
+https://brikwild.com/
+
+Merge docs/ and HANDOFF.txt at the repository root. The update ZIP is relative to the uploaded BrikWild-main.zip. No deletion, GitHub Actions or build step is needed. Keep docs/CNAME unchanged. The ZIP does not deploy or verify ownership.
+
+The 20 canonical pages include four static lists in docs/field-guide/ (discoveries, creatures, landmarks, awards). All 931 entries come from the interactive guide. Keep these lists and counts synchronised with its rows, wildlife statistics and portrait positions after game updates. Existing #entry- links open the interactive guide. Check the homepage release FAQ against the platform page before each release.
+Keep sitemap.xml, robots.txt, canonical URLs and internal links aligned with https://brikwild.com/. The six 1200 × 630 JPEG cards in docs/share are used for social previews. Update page titles, descriptions, Open Graph, Twitter and JSON-LD together.
+After deployment check /sitemap.xml and /robots.txt and use Google Search Console for the verified site. Submit sitemap.xml and inspect the homepage and the four lists. No analytics, tracking or ownership token was added.
+
+PREVIOUS HANDOFF (historical deployment notes)
 BrikWild website | Rev8.64a – Haunted Manors, Treetop Sanctuaries and survival | 27 December 2026
 https://brikwild.com/
 
