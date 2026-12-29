@@ -1,3 +1,30 @@
+BrikWild website | Rev8.94f – Radlands and Research Facilities | 29 December 2026
+https://brikwild.com/
+
+DROP-IN PATCH
+Apply this ZIP over the supplied BrikWild-main(2).zip repository snapshot
+(commit 1e0525766fa54e99a7da763573ea2687b79784b8). Extract and merge docs/
+and HANDOFF.txt into the existing repository root. Replace matching paths.
+No deletion or build step is needed. Keep docs/CNAME unchanged; GitHub Pages
+continues to serve main/docs. This package does not deploy the site.
+
+CURRENT FIELD GUIDE
+985 total entries: 631 discoveries, 159 creatures, 170 awards, 25 landmarks.
+106 genuine collectables; 36 new discovery records, 11 creatures, six awards
+and one landmark since Rev8.64a. Radioactive sludge itself is a fluid;
+the inventory discovery is the radioactive sludge bucket.
+The interactive catalogue and all four crawlable lists use the same IDs.
+Radlands filters work by the explicit native flag; the Corrupted remains
+a facility-exclusive resident. Existing portrait cells 0–749 preserved,
+atlas now 25×32 cells at 72×72 pixels; new items/creatures use cells 750–796.
+The landmark atlas remains 8×3, with the Research Facility using its last cell.
+Thumbnails are derived from the game models/materials and established icon art,
+not Unity screenshots. The gallery uses three genuine supplied game screenshots,
+full-size and thumbnail WebP, for 33 total; all 30 previous originals retained.
+Sitemap links, canonical URLs, navigation, legal pages, skin creator and music
+remain in place. Live browser rendering should be checked after upload.
+
+PREVIOUS HANDOFF (historical notes)
 BrikWild website | Rev8.64a | SEO update | 28 December 2026
 https://brikwild.com/
 
