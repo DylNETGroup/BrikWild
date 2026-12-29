@@ -1,3 +1,48 @@
+BrikWild website | Rev8.97b – The Radlands update | 29 December 2026
+https://brikwild.com/
+
+DROP-IN PATCH
+Apply over the supplied BrikWild-main(2)(1).zip snapshot
+(commit b08d6479dfe93cba1be3fbaa0daa1be725a136c2). Extract and merge
+docs/ and HANDOFF.txt into the existing repository root. Replace matching
+files. No deletion, build or publishing step is included; commit the files
+to main as usual. Keep docs/CNAME unchanged for GitHub Pages.
+
+CURRENT FIELD GUIDE
+1,000 entries: 643 discoveries, 160 creatures, 171 awards and 26 landmarks;
+108 genuine collectables. Ten new uranium-progression discoveries include
+safe building/decor materials, the Radward tome, Mutagen gland and Radiation
+Scrubber. The current catalogue and recipe/loot descriptions reflect the
+Rev8.97b game source. The 12 native Radlands creatures remain immune to
+radiation; ordinary creatures accumulate a health-limiting dose and small
+creatures succumb sooner. Renewable uranium comes from rare credited
+natural hybrid kills, not manual summons or authored bosses.
+The Ground Zero landmark thumbnail is now an isometric crater miniature
+matching the other landmarks; the in-game map/compass trefoil is unchanged.
+The original 800 portrait cells remain pixel-identical in an expanded
+25 × 33 atlas. Ten new cells are appended; landmark tile indices stay fixed.
+
+PUBLIC PAGES AND MECH
+The Radlands and The Mess development entries are consolidated into one
+major devlog (Rev8.81–8.97b). Previous #radlands and #the-mess links still
+resolve. All 34 screenshots are retained. Home, Features, World and About
+reflect the current progression, counts, boss materials, safe uranium
+decor, mobile/crafting improvements and radiation survival system.
+The rune picker supports all 16 runes, including level-26 Radward.
+The Mech guide has a 22nd component, Radiation Scrubber; the interactive
+demo shows power, ingot loading, fuel countdown, range and active glow,
+20 RAD/s treatment and restoration of available health rather than
+current HP. The demo uses a clearly labelled accelerated clock; existing
+nine projects are retained. No legal/privacy, hosting, music, or skin
+creator changes.
+
+Validation: exact overlay and no deletions, source and atlas checks,
+HTML/JavaScript syntax and scripted control interaction. Chromium's
+browser binary is missing and the separate browser cannot reach the
+local preview, so actual viewport rendering still needs a live PC/mobile
+check after upload.
+
+PREVIOUS HANDOFF (historical notes)
 BrikWild website | Rev8.95h – Ground Zero and The Mess | 29 December 2026
 https://brikwild.com/
 
