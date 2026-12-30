@@ -1,3 +1,25 @@
+BrikWild website | Rev9.00f — Creature Field Guide consistency | 30 December 2026
+
+Apply over the delivered Rev9.00e website patch. Merge docs/ and HANDOFF.txt
+into the existing repository and replace matching files. No deletion or
+publishing step is included. The site-wide navigation, devlog, screenshot
+gallery, portrait atlas, rune picker and Mech simulations stay unchanged.
+
+All 160 creature entries are reconciled with the native catalogue:
+113 positive capability badges (9 also rideable), 112 breeding food icons,
+47 without a tameability badge. Static reference cards use the same badge
+glyphs as the interactive guide. Description copy omits redundant taming,
+breeding and riding status and generic player/Settler/faction hostility.
+12 attack readouts now match the game's actual player-facing base damage
+or special attack labels. The game package only updates 18 authored notes
+and expands the existing guide regression; creature behaviour is unchanged.
+
+Validation: every interactive creature panel and static card, all guide IDs,
+local links, preserved atlas positions, and exact overlay passed. Chromium
+executable unavailable; actual viewport rendering still needs a browser
+check. Current game roster remains 1,014 Field Guide entries.
+
+PREVIOUS HANDOFF
 BrikWild website | Rev9.00e – The Radlands development cycle | 30 December 2026
 https://brikwild.com/
 
