@@ -1,3 +1,43 @@
+BrikWild website | Rev9.00e – The Radlands development cycle | 30 December 2026
+https://brikwild.com/
+
+DROP-IN PATCH
+Apply over the supplied BrikWild-main(20261230-020358).zip snapshot
+(commit 05b5bc0a0b9be4115f24ae6100d7cf8f6b6d71b0). Extract and merge
+docs/ and HANDOFF.txt into the existing repository root. Replace matching
+files. No deletion, build or publishing step is included; commit to main.
+Keep docs/CNAME unchanged for GitHub Pages.
+
+CURRENT FIELD GUIDE
+1,014 entries: 657 discoveries, 160 creatures, 171 awards, 26 landmarks;
+108 genuine collectables and 17 runes. 14 new discoveries: eight native
+saplings, Composter, Bone meal, Bone, Fishing rod, Tome of Lucky Cast and
+Shield. Recipes, acquisition, growth, actual fishing mechanics, shield
+guarding and Power IV dual wield are checked against Rev9.00e source.
+Earlier entries and portrait indices retained. All 810 existing atlas
+cells are pixel-identical, 14 new source-derived cells occupy 810–823.
+Atlas remains 25 × 33; all 17 rune picker positions match the guide.
+Existing Ground Zero landmark miniature and screenshots untouched.
+
+PUBLIC PAGES
+Extend the existing Radlands devlog across 28–30 December (Rev8.81–9.00e),
+without an artificial separate devlog. Covers forestry, renewable farming,
+fishing, Lucky Cast, shield, dual wield, merged hand controls, architecture
+cohesion and the actual 139/139 Unity Edit Mode result on Linux.
+Links to the original #radlands and #the-mess anchors remain valid.
+Home, Features, World, About and Settlements reflect the latest content.
+Mech examples and prior exposure demo are unchanged. No navigation redesign,
+legal/privacy, hosting, music or skin creator changes. All 34 screenshots
+retained. This does not publish the website or certify live game performance.
+
+Validation: all 1,014 interactive/static records, 1,922 local links,
+17 rune transitions, new discovery searches and detail panels, previous
+Mech simulations and all 22 inline scripts passed. Exact overlay preserves
+107 files with no deletion. Chromium executable is unavailable, so actual
+viewport rendering still needs a PC/mobile browser check after upload.
+
+PREVIOUS HANDOFF (historical notes)
+
 BrikWild website | Rev8.97b – The Radlands update | 29 December 2026
 https://brikwild.com/
 
