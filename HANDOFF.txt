@@ -1,3 +1,39 @@
+BrikWild website | Rev9.01b — Mech visual polish and parity review | 2 January 2027
+
+Apply this small upload patch over the previously delivered Rev9.01b
+website update. Merge docs/ and HANDOFF.txt at the repository root;
+no deletion, game package, GitHub commit or publication is included.
+
+All nine new transport demonstrations share the established Mech bench,
+lightning TRY IT header, reset, SVG stage, 15-segment signal meter,
+status and control styling. The six readout cards supplement that template.
+The 31 prior example detail bodies and original simulation code are unchanged.
+Lamp and switch labels are clear of models and the turn label is fully
+inside the scene, including on the raised-track view.
+
+Native parity reviewed against VoxelRailway, VoxelGameMenu.Railway,
+VoxelGameMenu.Simulation, VoxelHopper and the existing Mech circuit and
+station owners. Corrected the detector's pre-movement sample and actual
+four-tick lamp shutoff hold, native corner derivative/chord movement,
+and the empty storage cart's permanently installed chest. Distinguish
+passenger input reversal from the stopped-only storage cart command.
+Hoppers show direction and blocked flow; the comparator meter represents
+the fill target (native comparator output is scheduled two ticks later).
+The examples use actual speed constants, gravity, cart send speed, track
+connections, switch occupancy, signal levels and 8-tick push-before-pull
+transport, 5/27 slot capacities, power lock, full-storage backpressure,
+and manual cart loading. They are fixed schematic teaching layouts, not
+a full world or furnace simulation.
+
+Validation: 2,810 executable JS DOM-harness assertions, including
+2,048 numerical native speed comparisons and 256 curve-step fixtures,
+detector lamp timing, blocked/locked/full inventories, reversal, and
+nine examples. Actual level/incline/switch/hopper SVG stages rendered
+and inspected locally. Site-wide checks: 20 HTML pages, 23 scripts,
+1,953 local references with no new missing links, 1,021 guide cards.
+Full rendered mobile/desktop browser layout still requires a live check.
+
+PREVIOUS HANDOFF
 BrikWild website | Rev9.01b — Railways & item automation | 2 January 2027
 
 DROP-IN UPLOAD PATCH

@@ -26,3 +26,8 @@
 .transport-bench .transport-note{font-size:13px;color:#b4c9bc;padding:0 var(--pad) 10px}
 @media(max-width:440px){.transport-bench .transport-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.transport-bench .transport-stats>div{padding:6px}.transport-bench .transport-stats b{font-size:15px}.transport-bench .knobs button,.transport-bench .knobs label.check{flex:1 1 auto;font-size:13px}.transport-bench .slot{font-size:11px}.transport-bench .slot svg{width:24px;height:24px}.transport-bench .transport-note{font-size:12px}}
 .transport-icon{display:block;width:36px;height:36px;background:url("transport-portraits.png") no-repeat;background-size:252px 36px;background-position:calc(-36px * var(--icon)) center;image-rendering:pixelated}
+
+/* Reuse the original Mech signal meter and 15 segment palette. */
+.transport-bench .meter>span{max-width:44%;line-height:1.3}
+.transport-bench .meter .bars{min-width:0}
+@media(max-width:440px){.transport-bench .meter>span{font-size:12px}}

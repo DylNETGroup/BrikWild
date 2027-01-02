@@ -34,8 +34,8 @@ function mount(row,kind){
  const hopper=kind.includes('hopper');
  const readouts=hopper?
   stat('source','Source above',true)+stat('hopper','Hopper capacity')+stat('chest','Chest capacity')+
-  stat('lock','Mech signal')+stat('passes','8-tick windows')+stat('push','Items delivered')+stat('comparator','Comparator level'):
-  stat('speed','Cart speed',true)+stat('route','Selected exit')+stat('detector','Detector output')+
+  stat('lock','Mech signal')+stat('passes','8-tick windows')+stat('push','Items delivered'):
+  stat('speed','Cart speed',true)+stat('route','Selected exit')+stat('lamp','Detector lamp')+
   stat('booster','Boosters')+stat('cart','Cart')+stat('cargo','Cargo');
  const controls=hopper?
   '<label class="cart-choice">Source<select data-key="source"><option value="furnace">Furnace output</option><option value="loose">Loose ingots above</option></select></label>'+
@@ -47,15 +47,20 @@ function mount(row,kind){
   check('incline','One-block incline')+check('gap','Remove last track before entry')+check('effort','Passenger forward input')+
   check('cargo','Load chest (16 ingots)');
  const hint=hopper?
-  'One loaded, unlocked hopper gets one transfer pass every eight simulation ticks (0.4 seconds): first push one item, then pull one item from above if room remains. The model uses iron ingots (64 per stack), starts with ordinary furnace output ready, and excludes smelting time. Fill the chest, prepare a full backlog, then free space to see transfer resume.':
-  'The two boosters are separately wired; the switch uses its own handle. The detector is wired to a lamp. This layout uses native acceleration, coasting and incline rules at 20 simulation ticks per second. Try a missing last segment, changing the points while occupied, or comparing the two cart types. Controls and cargo loading here are teaching shortcuts.';
- el.innerHTML='<div class="labtop"><span>⚙ Try it</span>'+button('reset','↺ Reset')+'</div><div class="stage"></div><div class="result" role="status"></div>'+
+  'One loaded, unlocked hopper gets one transfer pass every eight simulation ticks (0.4 seconds): first push one item, then pull one item from above if room remains. The model uses iron ingots (64 per stack), starts with ordinary furnace output ready, and excludes smelting time. The comparator bar shows the target level for the current fill; in the game its sampled output changes after a two-tick delay. Fill the chest, prepare a full backlog, then free space to see transfer resume.':
+  'The two boosters are separately wired; the switch uses its own handle. The detector samples the cart before each movement tick, and the lamp stays lit for four ticks after the signal drops. This schematic uses native acceleration, corner travel, coasting and incline rules at 20 simulation ticks per second. Try a missing last segment, changing the points while occupied, or comparing the two cart types. Controls and cargo loading here are teaching shortcuts.';
+ el.innerHTML='<div class="labtop"><span>⚡ Try it</span>'+button('reset','↺ Reset')+'</div><div class="stage"></div><div class="meter"><span>'+(hopper?'Comparator target':'Detector signal')+'</span><div class="bars" aria-hidden="true"></div><b data-read="'+(hopper?'comparator':'detector')+'">0 / 15</b></div><div class="result" role="status"></div>'+
  '<div class="transport-stats" aria-label="'+(hopper?'Storage and transfer readouts':'Railway readouts')+'">'+readouts+'</div>'+
  (hopper?'<div class="slot-title">Hopper inventory · 5 slots</div><div class="slot-row" aria-label="Hopper inventory"></div>':'')+
  '<div class="knobs">'+controls+'</div><div class="hint">'+hint+'</div>';
  $(row,'.transport-mount').append(el);
  const find=q=>$(el,q), act=k=>find('[data-act="'+k+'"]'), input=k=>find('[data-key="'+k+'"]');
  const val=(k,v)=>{const n=find('[data-read="'+k+'"]');if(n.textContent!==String(v))n.textContent=v;};
+ function meter(key,level){
+  val(key,level+' / 15');
+  const bars=find('.bars');
+  if(bars.dataset.level!==String(level)){bars.dataset.level=String(level);bars.innerHTML=Array.from({length:15},(_,i)=>i<level?'<i class="hot"></i>':'<i></i>').join('');}
+ }
  function status(text){const n=find('.result');if(n.textContent!==text)n.textContent=text;}
  let s,timer=null;
  function stop(){if(timer!==null){clearInterval(timer);timer=null;}}
@@ -75,12 +80,19 @@ function mount(row,kind){
  function railInitial(){
   const cart=kind==='cargo'?'cargo':'passenger';
   return {cart,powered:kind!=='rail',turn:kind==='switch',actualTurn:kind==='switch',incline:kind==='rail'||kind==='project-rail',
-   gap:false,effort:true,cargo:cart==='cargo',position:.25,velocity:0,facing:1,
+   gap:false,effort:true,cargo:cart==='cargo',cell:0,t:.25,position:.25,velocity:0,facing:1,heading:1,
+   detectorHigh:false,lamp:false,lampDue:null,ticks:0,
    branch:null,running:false,note:'Ready · start or advance one tick',started:false};
  }
- const railCell=()=>clamp(Math.floor(s.position),0,6);
+ const railCell=()=>s.cell;
  const switchOccupied=()=>railCell()===4;
- const detector=()=>railCell()===3;
+ const detector=()=>s.detectorHigh;
+ function sampleCircuit(){
+  s.ticks++;s.detectorHigh=railCell()===3;
+  if(s.detectorHigh){s.lamp=true;s.lampDue=null;}
+  else if(s.lamp){if(s.lampDue===null)s.lampDue=s.ticks+4;else if(s.ticks>=s.lampDue){s.lamp=false;s.lampDue=null;}}
+  syncSwitch();
+ }
  function railPoint(v,branch=false){
   const c=clamp(Math.floor(v),0,6),t=clamp(v-c,0,1),h=s.incline?45:0,base=158-h;
   let a=[58+67*c,158-(c>=3?h:0)],b=[58+67*(c+1),158-(c>=2?h:0)];
@@ -99,41 +111,47 @@ function mount(row,kind){
   return clamp(toward(v,0,dt*.55)-slope*dt*3,-7,7);
  }
  function syncSwitch(){if(!switchOccupied())s.actualTurn=s.turn;}
+ // Native rail geometry uses a quadratic curve for a right-angle corner.
+ // The schematic projection is separate; travel uses the logical block geometry.
+ const curveCell=cell=>s.branch===true&&(cell===4||cell===5);
+ function nativeTangentLength(cell,t){
+  return curveCell(cell)?Math.hypot(1-t,t):s.incline&&cell===2?Math.SQRT2:1;
+ }
+ function nativeChord(cell,a,b){
+  return curveCell(cell)?Math.hypot((b-a)*(1-(a+b)/2),(b-a)*(a+b)/2):Math.abs(b-a)*nativeTangentLength(cell,a);
+ }
  function railStep(){
-  const dt=.05,c=railCell(),end=s.gap?6:7;
-  syncSwitch();
-  if(s.position>=end-.00001&&s.facing>0||s.position<=.00001&&s.facing<0){
-   s.velocity=0;s.note=s.gap&&s.facing>0?'Stopped · no matching next track':'Stopped · end of connected track';return pause();
-  }
+  const dt=.05,end=s.gap?6:7;
+  sampleCircuit(); // Mechanisms run before TickVehicles, including detector and points.
+  const c=railCell();
   if(!s.started){
    s.started=true;
-   if(s.cart==='cargo'){s.velocity=s.facing*3.5;}
+   if(s.cart==='cargo'){s.velocity=s.facing*3.5;s.heading=s.facing;}
   }
   const power=s.powered&&(c===1||c===2),slope=s.incline&&c===2?Math.SQRT1_2:0,effort=s.cart==='passenger'&&s.effort?s.facing:0;
-  s.velocity=speed(s.velocity,effort,power,slope,dt,s.facing);
+  s.velocity=speed(s.velocity,effort,power,slope,dt,s.heading);
   let dist=Math.abs(s.velocity)*dt,dir=Math.sign(s.velocity);
   if(Math.abs(s.velocity)<.00001){s.velocity=0;s.note='Stopped · no drive on this section';return pause();}
-  // Advance to cell boundaries, preserving switch route or rejecting unmatched
-  // entry. Inclines are sqrt(2) blocks long rather than one horizontal block.
-  for(let i=0;i<8&&dist>.000001;i++){
-   const cell=dir<0&&Math.abs(s.position-Math.round(s.position))<1e-7?Math.max(0,Math.ceil(s.position)-1):railCell();
-   const length=s.incline&&cell===2?Math.SQRT2:1;
-   const edge=dir>0?Math.min(end,cell+1):cell;
-   const amount=Math.min(dist,Math.abs(edge-s.position)*length);
-   s.position=clamp(s.position+dir*amount/length,0,end);
-   dist-=amount;
-   if(Math.abs(s.position-edge)>1e-7)break;
-   if(s.position<=.000001||s.position>=end-.000001){
-    s.velocity=0;s.note=s.gap&&dir>0?'Stopped · no matching next track':'Stopped · end of connected track';pause();break;
+  // Match TickCart's bounded 0.075-block substeps and tangent/chord accounting.
+  for(let i=0;i<20&&dist>.00001;i++){
+   let edge=dir>0?1:0;
+   if(Math.abs(s.t-edge)<.00001){
+    const next=s.cell+dir;
+    if(next<0||next>=end){
+     s.velocity=0;s.note=s.gap&&dir>0?'Stopped · no matching next track':'Stopped · end of connected track';pause();break;
+    }
+    if(dir<0&&next===4&&s.branch!==s.actualTurn){
+     s.velocity=0;s.note='Stopped · incoming track is not selected';pause();break;
+    }
+    s.cell=next;s.t=dir>0?0:1;
+    if(dir>0&&next===4)s.branch=s.actualTurn;
+    if(dir<0&&next===3)s.branch=null;
    }
-   if(dir>0&&edge===4)s.branch=s.actualTurn;
-   if(dir<0&&edge===5&&s.branch!==s.actualTurn){
-    // Keep the cursor outside the switch if the arriving branch is unselected.
-    s.position=5.000001;s.velocity=0;s.note='Stopped · incoming track is not selected';pause();break;
-   }
-   if(dir<0&&edge===4){s.position=3.999999;s.branch=null;syncSwitch();}
-   if(dir>0&&edge===5)syncSwitch();
-   if(amount<1e-9)break;
+   const step=Math.min(.075,dist),length=Math.max(.3,nativeTangentLength(s.cell,s.t));
+   const nextT=clamp(s.t+dir*step/length,0,1);
+   dist-=Math.max(.00001,nativeChord(s.cell,s.t,nextT));
+   if(nextT!==s.t)s.heading=dir;
+   s.t=nextT;s.position=s.cell+s.t;
   }
   if(s.velocity!==0)s.note=switchOccupied()&&s.actualTurn!==s.turn?'Points occupied · waiting for cart to clear':detector()?'Cart detected · lamp on':power?'Powered rail · accelerating':'Rolling along connected track';
  }
@@ -153,7 +171,7 @@ function mount(row,kind){
  function railStage(){
   let out='';
   // Underlay and raised terrain. Branch paths remain level on the raised shelf.
-  out+=rect(17,97,552,171,'#1b2c25','rx="11" stroke="#3e5748"');
+  out+=rect(17,97,552,203,'#1b2c25','rx="11" stroke="#3e5748"');
   if(s.incline){out+='<path d="M192 158l67 -45h304v121H192Z" fill="#3e5245" stroke="#6c845c" stroke-width="2"/><path d="M192 234l67 -45h304v45Z" fill="#283b31"/>';}
   const booster=s.powered?'#f5cc77':'#ba7847',rail='#b8c6c5',off='#596d72',active='#f5ce73';
   // Source wires branch to two distinct boosts, and detector wire is separate.
@@ -161,15 +179,15 @@ function mount(row,kind){
   const det=detector(), detectorColor=det?'#fff197':'#526d6a';
   const powerY=s.incline?105:117;
   out+=line(122,70,122,102,signal,3)+line(122,102,225,102,signal,3)+line(160,102,160,139,signal,3)+line(225,102,225,powerY+22,signal,3);
-  const lampY=40;
-  out+=line(292,70,292,s.incline?101:144,det?'#ffd579':'#546862',4)+box(280,lampY,24,24,7,det?'gold':'dark');
+  const lampY=58;
+  out+=line(292,lampY,292,s.incline?104:149,det?'#ffd579':'#546862',4)+box(280,lampY,24,24,7,s.lamp?'gold':'dark');
   out+=line(399,70,399,s.incline?98:143,sig,3)+line(399,s.incline?98:143,353,s.incline?98:143,sig,3);
   function lever(x,y,on){
    return group(x,y,box(-14,0,28,8,7,'stone')+'<g transform="rotate('+(on?28:-28)+' 0 -11)">'+box(-3,-8,6,22,4,'wood')+box(-7,-28,14,8,4,on?'gold':'copper')+'</g>');
   }
-  out+=lever(122,70,s.powered)+label(122,85,'Boosters '+(s.powered?'on':'off'),'#edca80',13);
-  out+=lever(399,70,s.turn)+label(399,85,'Switch '+(s.turn?'on':'off'),'#edca80',13);
-  out+=label(292,20,det?'15 · Lamp on':'0 · Lamp off',det?'#fff197':'#b4c9bc',14);
+  out+=lever(122,70,s.powered)+label(122,20,'Boosters '+(s.powered?'on':'off'),'#edca80',13);
+  out+=lever(399,70,s.turn)+label(399,20,'Switch '+(s.turn?'on':'off'),'#edca80',13);
+  out+=label(292,20,s.lamp?'Lamp on':'Lamp off',s.lamp?'#fff197':'#b4c9bc',14);
   for(let i=0;i<4;i++)out+=trackSegment(i,false,i===1||i===2?booster:i===3?detectorColor:rail);
   // Both exits always exist; only the selected points are continuous and active.
   out+=trackSegment(4,!s.actualTurn,off,false)+trackSegment(4,s.actualTurn,active);
@@ -180,9 +198,9 @@ function mount(row,kind){
    }else out+=trackSegment(i,branch,rail);
   }
   const stem=railPoint(4,false),straight=railPoint(6.45,false),branch=railPoint(6.45,true);
-  out+=label(straight[0],straight[1]-20,'Straight',s.actualTurn?'#9bb0a5':'#efcc82',13)+label(branch[0],branch[1]+25,'Turn',s.actualTurn?'#efcc82':'#9bb0a5',13);
-  out+=label(94,195,'Start','#a9bfb3',13)+label(160,211,'Powered','#efcc82',13)+label(224,230,s.incline?'Incline':'Level','#edca80',13)+label(293,194,'Detector','#a9bfb3',13);
-  if(s.gap)out+=label(515,244,'Track gap','#f1a48e',13);
+  out+=label(straight[0],straight[1]-20,'Straight',s.actualTurn?'#9bb0a5':'#efcc82',13)+label(branch[0],branch[1]+(s.incline?50:39),'Turn',s.actualTurn?'#efcc82':'#9bb0a5',13);
+  out+=label(94,195,'Start','#a9bfb3',13)+label(160,211,'Powered','#efcc82',13)+label(224,230,s.incline?'Incline':'Level','#edca80',13)+label(293,s.incline?149:194,'Detector','#a9bfb3',13);
+  if(s.gap)out+=label(516,83,'Track gap','#f1a48e',13);
   if(switchOccupied()&&s.actualTurn!==s.turn)out+=label(stem[0]+30,stem[1]-27,'Points held','#ffc574',13);
   // The cart travels on the logical centreline. Rotation illustrates the
   // schematic exit, while the native game owns actual 3-D wheel contact.
@@ -191,15 +209,15 @@ function mount(row,kind){
   const yaw=Math.atan2(p2[1]-p1[1],p2[0]-p1[0])*180/Math.PI;
   const wheel=box(-18,8,10,9,4,'dark')+box(8,8,10,9,4,'dark');
   const tub=box(-24,2,48,22,11,'iron')+rect(-18,-17,36,9,'#465c66')+rect(-21,-20,42,4,'#dce9e9');
-  const load=s.cart==='cargo'?(s.cargo?box(-12,-4,27,16,7,'wood'):''):box(-8,-14,16,19,6,'green')+box(-9,-32,18,15,6,'wood');
+  const load=s.cart==='cargo'?box(-12,-4,27,16,7,'wood')+rect(-1,-12,4,6,'#e7bc6a'):box(-8,-14,16,19,6,'green')+box(-9,-32,18,15,6,'wood')+rect(s.heading<0?-8:4,-27,3,3,'#604a38');
   out+='<g transform="translate('+pt[0]+' '+pt[1]+') rotate('+yaw+')">'+wheel+tub+load+'</g>';
-  find('.stage').innerHTML=svg(out,280);
+  find('.stage').innerHTML=svg(out,310);
  }
  function drawRail(){
-  syncSwitch();railStage();
+  railStage();
   val('speed',Math.abs(s.velocity).toFixed(1)+' blocks/s');
   val('route',s.actualTurn?'Turn':'Straight');
-  val('detector',detector()?'15 / 15':'0 / 15');val('booster',s.powered?'Both powered':'Unpowered');
+  meter('detector',detector()?15:0);val('lamp',s.lamp?(detector()?'On':'On · off delay'):'Off');val('booster',s.powered?'Both powered':'Unpowered');
   val('cart',s.cart==='cargo'?'Storage · no rider':'Passenger · riding');
   val('cargo',s.cart==='cargo'?(s.cargo?'16 ingots · 1/27 slots':'Empty · 0/27 slots'):'—');
   status((s.running?'Running · ':'Paused · ')+(switchOccupied()&&s.actualTurn!==s.turn?'Points occupied · change deferred':s.note));
@@ -213,6 +231,7 @@ function mount(row,kind){
   act('run').textContent=s.running?'Pause journey':'Start journey';
   act('run').setAttribute('aria-pressed',String(s.running));
   act('step').disabled=s.running;
+  act('reverse').textContent=s.cart==='cargo'?'Reverse stopped cart':'Reverse movement input';
   act('reverse').disabled=s.running||Math.abs(s.velocity)>.00001;
  }
  /* -------- Hopper model --------
@@ -257,12 +276,14 @@ function mount(row,kind){
   out+=group(x,185,inlet+funnel+spout);
   const chest=box(-43,0,84,46,18,'wood')+box(-46,-42,90,11,20,'wood')+rect(-5,-38,10,17,'#e7bc6a')+rect(-42,-37,82,4,'#6d492b')+rect(-42,-12,82,4,'#885629');
   out+=group(x,300,chest);
-  const color=s.lock?'#e58974':'#c9f172';
-  out+=line(x,90,x,116,color,4,'stroke-linecap="round" stroke-dasharray="5 5"')+line(x,190,x,236,color,4,'stroke-linecap="round" stroke-dasharray="5 5"');
-  const arrow=(xx,yy)=>'<path d="M'+(xx-5)+' '+yy+'l5 8 5 -8Z" fill="'+color+'"/>';
-  if(!s.lock){out+=arrow(x,109)+arrow(x,224);}
+  const canPush=!s.lock&&hopperCount()>0&&s.chest<CHEST;
+  const canPull=!s.lock&&s.stock>0&&(hopperCount()<5*STACK||canPush);
+  const flowColor=can=>s.lock?'#e58974':can?'#c9f172':'#61776c';
+  out+=line(x,90,x,116,flowColor(canPull),4,'stroke-linecap="round" stroke-dasharray="5 5"')+line(x,190,x,236,flowColor(canPush),4,'stroke-linecap="round" stroke-dasharray="5 5"');
+  const arrow=(xx,yy)=>'<path d="M'+(xx-5)+' '+yy+'l5 8 5 -8Z" fill="#c9f172"/>';
+  if(canPull)out+=arrow(x,109);if(canPush)out+=arrow(x,224);
   const powered=s.lock?'#ffe194':'#50635b';
-  out+=line(106,164,234,164,powered,4)+group(106,164,box(-15,0,30,8,7,'stone')+
+  out+=line(106,164,267,164,powered,4)+group(106,164,box(-15,0,30,8,7,'stone')+
    '<g transform="rotate('+(s.lock?24:-24)+' 0 -11)">'+box(-4,-9,8,27,4,'wood')+box(-7,-34,14,8,5,s.lock?'gold':'copper')+'</g>');
   out+=label(109,191,s.lock?'Power 15':'Power 0','#edca80',14);
   // Readouts in the schematic, repeated as accessible textual values below.
@@ -274,7 +295,7 @@ function mount(row,kind){
  function drawHopper(){
   hopperStage();status((s.running?'Running · ':'Paused · ')+ (s.lock?'Powered · transfer locked':s.last));
   val('source',s.stock+' ingots');val('hopper',hopperCount()+' / 320');val('chest',s.chest+' / '+CHEST);
-  val('lock',s.lock?'15 · locked':'0 · ready');val('passes',s.passes);val('push',s.pushed);val('comparator',hopperCount()===0?'0 / 15':(1+Math.floor(14*hopperCount()/(5*STACK)))+' / 15');
+  val('lock',s.lock?'15 · locked':'0 · ready');val('passes',s.passes);val('push',s.pushed);meter('comparator',hopperCount()===0?0:1+Math.floor(14*hopperCount()/(5*STACK)));
   find('.slot-row').innerHTML=s.hopper.map((n,i)=>'<div class="slot" role="img" aria-label="Slot '+(i+1)+': '+n+' of 64 ingots">'+
    (n?ingot():'<svg viewBox="0 0 34 32" aria-hidden="true"><rect x="9" y="12" width="16" height="8" rx="1" fill="#273b32"/></svg>')+
    '<span class="slot-amount" data-full="'+(n===STACK)+'">'+n+' / 64</span></div>').join('');
@@ -295,14 +316,14 @@ function mount(row,kind){
   act('jam').onclick=()=>{s.chest=CHEST;s.hopper=Array(5).fill(STACK);s.stock=16;s.last='Prepared backlog · all downstream slots full';draw();};
   act('stock').onclick=()=>{s.stock=Math.min(STACK,s.stock+16);s.last='Added prepared source items';draw();};
  }else{
-  act('reverse').onclick=()=>{if(!s.running&&Math.abs(s.velocity)<.00001){s.facing*=-1;s.started=false;s.note='Reversed facing · start journey';draw();}};
+  act('reverse').onclick=()=>{if(!s.running&&Math.abs(s.velocity)<.00001){s.facing*=-1;s.heading=s.facing;s.started=false;s.note=s.cart==='cargo'?'Reversed facing · start journey':'Movement input reversed · start journey';draw();}};
  }
  all(el,'[data-key]').forEach(node=>{
   node.onchange=()=>{
    if(node.disabled)return;
    s[node.dataset.key]=node.type==='checkbox'?node.checked:node.value;
    if(!hopper&&node.dataset.key==='cart'){s.cargo=s.cart==='cargo';}
-   if(!hopper&&node.dataset.key==='turn')syncSwitch();
+   // Requested switch polarity is sampled at the next mechanism tick.
    draw();timerPolicy();
   };
  });
