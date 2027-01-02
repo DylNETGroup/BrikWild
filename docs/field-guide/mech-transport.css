@@ -1,0 +1,28 @@
+/* Shared transport lab styling; follows the existing Mech bench palette. */
+.transport-link{color:#b8e87b;font-weight:bold;white-space:nowrap}
+.transport-link:hover{text-decoration:underline}
+.transport-bench .knobs button:focus-visible,.transport-bench input:focus-visible,.transport-bench select:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.transport-bench .stage svg{max-width:680px}
+.transport-bench .transport-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 var(--pad) 14px}
+.transport-bench .transport-stats>div{min-width:0;padding:9px 10px;border:1px solid #ffffff1d;border-radius:7px;background:#141e19}
+.transport-bench .transport-stats span{display:block;color:#b4c9bc;font-size:13px}
+.transport-bench .transport-stats b{display:block;color:#c4ee83;font-size:18px;line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.transport-bench .transport-stats .gold{color:#efcc82}
+.transport-bench .result{padding-top:12px;min-height:49px}
+.transport-bench .knobs{align-items:flex-start;gap:10px}
+.transport-bench .knobs [data-act=run]{background:var(--lime);color:#172015;border-color:transparent}
+.transport-bench .knobs label.check{border:1px solid #ffffff26;padding:6px 9px;border-radius:7px}
+.transport-bench .knobs label.check:has(:disabled){opacity:.55}
+.transport-bench .knobs .control-separator{flex-basis:100%;margin:0;border:0;height:1px;background:#ffffff18}
+.transport-bench .knobs select{padding:8px;min-width:0;max-width:100%}
+.transport-bench .knobs .cart-choice{flex:1 1 100%}
+.transport-bench .knobs .cart-choice select{flex:1}
+.transport-bench .slot-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:0 var(--pad) 14px}
+.transport-bench .slot{min-width:0;display:grid;grid-template-rows:30px auto;justify-items:center;gap:2px;border:1px solid #4e645c;background:#101c19;padding:5px 2px;border-radius:6px;color:#dbe7dc;font-size:13px;font-variant-numeric:tabular-nums}
+.transport-bench .slot svg{width:30px;height:30px}
+.transport-bench .slot .slot-amount{font-size:13px;font-weight:bold}
+.transport-bench .slot-title{font:bold 12px Arial,sans-serif;color:#c4ee83;padding:5px var(--pad) 8px;letter-spacing:.8px}
+.transport-bench .slot:has([data-full="true"]){border-color:#ccaa68}
+.transport-bench .transport-note{font-size:13px;color:#b4c9bc;padding:0 var(--pad) 10px}
+@media(max-width:440px){.transport-bench .transport-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.transport-bench .transport-stats>div{padding:6px}.transport-bench .transport-stats b{font-size:15px}.transport-bench .knobs button,.transport-bench .knobs label.check{flex:1 1 auto;font-size:13px}.transport-bench .slot{font-size:11px}.transport-bench .slot svg{width:24px;height:24px}.transport-bench .transport-note{font-size:12px}}
+.transport-icon{display:block;width:36px;height:36px;background:url("transport-portraits.png") no-repeat;background-size:252px 36px;background-position:calc(-36px * var(--icon)) center;image-rendering:pixelated}

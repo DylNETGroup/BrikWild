@@ -1,3 +1,64 @@
+BrikWild website | Rev9.01b — Railways & item automation | 2 January 2027
+
+DROP-IN UPLOAD PATCH
+Base: the supplied BrikWild-main(1).zip snapshot (commit
+dda343c66392ce85b8081a68bffafdfe2113c23a; 30 December 2026).
+Extract at the repository root and merge docs/ and HANDOFF.txt, replacing
+matching files and adding the new assets. No file deletions, build step,
+GitHub commit or publication is included. Keep docs/CNAME as brikwild.com.
+The patch is an exact overlay for the supplied snapshot, not a full restore.
+
+CURRENT GAME (Rev9.01b)
+1,021 searchable entries: 664 discoveries (375 blocks, 41 tools, 248
+items), 160 creatures, 171 awards and 26 landmarks. 108 genuine collectables
+and 17 runes unchanged. The seven new discoveries are Rail, Powered Rail,
+Detector Rail, Track Switch, Minecart, Storage Minecart and Hopper. All
+seven crafting-table recipes and descriptions match the native catalogue.
+The new transport-portraits.png is a separate source-shaped seven-tile
+strip; existing portraits.png and all prior sprite positions are unchanged.
+Scuttlehare, Glasscoil and Shroudwing acquire the existing tameable badge
+(no breeding). Total: 116 tameable, 9 rideable, 112 food badges. Current
+guide, static lists and site counts agree.
+
+MECH GUIDE
+29 components and 11 projects, including railway routing and furnace-
+hopper-chest demonstrations. All previous circuits, projects and Pitch Box
+tunes remain. Simulations are visual teaching examples, not an emulator.
+Railways, switches, sensors and loaders share game rules; storage minecart
+loading and unloading are manual in this build, not automated. Hoppers
+move player-built station items, are locked by power and retain source
+items if the destination is full. Crouch + Use places a block against an
+interactive container.
+
+PUBLIC PAGES
+The home page, gameplay, world metrics, platform settings and devlog follow
+Rev9.01b. Keep the Radlands changes together in the 28–30 December entry
+(Rev8.81–9.00q); the 1–2 January rail and hopper update is a new entry.
+The release window is unchanged and remains provisional. Render options,
+ten skill branches, optional auto-jump, facility steps and passive Radlands
+companions are described. No download or multiplayer release is implied.
+The supplied Rev9.01b native Unity 6000.3.28f1 Linux Edit Mode report
+passed all 142 of 142 checks; live device/player certification is separate.
+
+VALIDATION
+All 1,021 static cards match the interactive Field Guide; seven new detail
+panels, category counts, filters and search passed a Node DOM harness. The
+203-test Mech interaction harness verifies the nine new transport entries
+and projects and preserves every previous detail body. All 20 HTML pages
+and 23 scripts were parsed/syntax-checked; 1,953 local references checked
+with no new broken links. Actual rendered desktop/mobile browser checks
+remain pending: Chromium was unavailable and the cloud browser could not
+reach the local preview.
+
+AFTER UPLOAD
+Open the Field Guide, search "hopper" and "storage minecart", check the
+Mech and Travel categories and passive Radlands badges. Open the railway
+junction and furnace output projects; check switch routing, detector signal,
+power locking and full destination backpressure. Try the existing circuit,
+Pitch Box, rune picker and skin editor. Confirm mobile layout and keyboard
+navigation, plus the domain, navigation and existing gallery/media links.
+
+PREVIOUS HANDOFF
 BrikWild website | Rev9.00f — Creature Field Guide consistency | 30 December 2026
 
 Apply over the delivered Rev9.00e website patch. Merge docs/ and HANDOFF.txt
